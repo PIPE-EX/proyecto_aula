@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="contenedor-gestion">
+    <h1 class="titulo-seccion">Gestión de Tipos de Responsables</h1>
+
+    <!-- Formulario de creación/actualización -->
+    <form class="formulario futurista" method="post"
+          action="{{ url_for('rutas_tipo_responsable.crear_tipo_responsable') if modo == 'crear' else url_for('rutas_tipo_responsable.actualizar_tipo_responsable') }}">
+        
+        <div class="campo">
+            <label>ID</label>
+            <input type="text" name="id" placeholder="ID"
+                   value="{{ tipo_responsable.id if tipo_responsable else '' }}" required readonly>
+        </div>
+
+        <div class="campo">
+            <label>Título</label>
+            <input type="text" name="titulo" placeholder="Título"
+                   value="{{ tipo_responsable.titulo if tipo_responsable else '' }}" required>
+        </div>
+
+        <div class="campo">
+            <label>Descripción</label>
+            <input type="text" name="descripcion" placeholder="Descripción"
+                   value="{{ tipo_responsable.descripcion if tipo_responsable else '' }}" required>
+        </div>
+
+        <button class="btn-principal" type="submit">
+            {{ "Crear" if modo == "crear" else "Actualizar" }}
+        </button>
+    </form>
+
+    <!-- Formulario de búsqueda -->
+    <form class="formulario-busqueda futurista" method="post"
+          action="{{ url_for('rutas_tipo_responsable.buscar_tipo_responsable') }}">
+        <input type="text" name="codigo_buscar" placeholder="Buscar por ID" required>
+        <button class="btn-secundario" type="submit">Buscar</button>
+    </form>
+
+    {% if mensaje %}
+        <p class="mensaje-error">{{ mensaje }}</p>
+    {% endif %}
+
+    <!-- Tabla con todos los registros -->
+    <div class="tabla-contenedor">
+        <table class="tabla-futurista">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tipos_responsables %}
+                    <tr>
+                        <td>{{ t.id }}</td>
+                        <td>{{ t.titulo }}</td>
+                        <td>{{ t.descripcion }}</td>
+                        <td>
+                            <form method="post" 
+                                  action="{{ url_for('rutas_tipo_responsable.eliminar_tipo_responsable', codigo=t.id) }}">
+                                <button class="btn-eliminar" type="submit">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

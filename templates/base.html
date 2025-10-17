@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block titulo_pagina %}Proyecto Flask con Jinja2{% endblock %}</title>
+
+  <!-- Tailwind + DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tus estilos personalizados -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
+
+  <!-- ===============================
+       NAVBAR PRINCIPAL
+       =============================== -->
+  <header class="shadow-lg border-b border-primary/30">
+    <div class="navbar bg-base-200">
+      <!-- Logo / Marca -->
+      <div class="navbar-start">
+        <a href="{{ url_for('inicio') }}" class="btn btn-ghost text-2xl font-extrabold text-primary tracking-widest">
+          ⚡ FlaskSys
+        </a>
+      </div>
+
+      <!-- Navegación principal -->
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal px-1 text-lg">
+          <!-- Inicio -->
+          <li>
+            <a href="{{ url_for('inicio') }}"
+               class="{% if request.endpoint == 'inicio' %}active text-primary font-semibold{% endif %}">
+              Inicio
+            </a>
+          </li>
+
+          <!-- Acerca -->
+          <li>
+            <a href="{{ url_for('acerca') }}"
+               class="{% if request.endpoint == 'acerca' %}active text-primary font-semibold{% endif %}">
+              Acerca
+            </a>
+          </li>
+
+          <!-- Menú Desplegable: Categorías -->
+          <li>
+            <details>
+              <summary class="{% if request.endpoint and (
+                'rutas_usuario' in request.endpoint or
+                'rutas_tipo_responsable' in request.endpoint or
+                'rutas_tipo_proyecto' in request.endpoint or
+                'rutas_estado' in request.endpoint or
+                'rutas_tipo_producto' in request.endpoint or
+                'rutas_entregable' in request.endpoint or
+                'rutas_variable_estrategica' in request.endpoint
+              ) %}text-primary font-semibold{% endif %}">
+                Categorías
+              </summary>
+              <ul class="p-2 bg-base-200 border border-primary rounded-box w-56 shadow-lg z-50">
+                <li><a href="{{ url_for('rutas_usuario.usuario') }}">Usuarios</a></li>
+                <li><a href="{{ url_for('rutas_tipo_responsable.tipo_responsable') }}">Tipos de Responsable</a></li>
+                <li><a href="{{ url_for('rutas_tipo_proyecto.tipo_proyecto') }}">Tipos de Proyecto</a></li>
+                <li><a href="{{ url_for('rutas_estado.estado') }}">Estados</a></li>
+                <li><a href="{{ url_for('rutas_tipo_producto.tipo_producto') }}">Tipos de Producto</a></li>
+                <li><a href="{{ url_for('rutas_entregable.entregable') }}">Entregables</a></li>
+                <li><a href="{{ url_for('rutas_variable_estrategica.variable_estrategica') }}">Variables Estratégicas</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Switch de modo oscuro/claro -->
+      <div class="navbar-end">
+        <label class="swap swap-rotate">
+          <input type="checkbox" class="theme-controller" value="night" />
+          <!-- Icono Sol (modo claro) -->
+          <svg class="swap-off fill-current w-7 h-7 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M5 12a7 7 0 0 1 7-7V2a10 10 0 1 0 10 10h-3a7 7 0 0 1-7 7v3a10 10 0 1 0-10-10h3z" />
+          </svg>
+          <!-- Icono Luna (modo oscuro) -->
+          <svg class="swap-on fill-current w-7 h-7 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 18a6 6 0 0 1 0-12v12zm0 0v3a9 9 0 0 1 0-18v3" />
+          </svg>
+        </label>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="navbar bg-base-200 lg:hidden border-t border-primary/30">
+      <div class="dropdown w-full">
+        <label tabindex="0" class="btn w-full btn-primary">☰ Menú</label>
+        <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-200 border border-primary rounded-box w-full">
+          <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+          <li><a href="{{ url_for('acerca') }}">Acerca</a></li>
+          <li>
+            <details>
+              <summary>Categorías</summary>
+              <ul>
+                <li><a href="{{ url_for('rutas_usuario.usuario') }}">Usuarios</a></li>
+                <li><a href="{{ url_for('rutas_tipo_responsable.tipo_responsable') }}">Tipos de Responsable</a></li>
+                <li><a href="{{ url_for('rutas_tipo_proyecto.tipo_proyecto') }}">Tipos de Proyecto</a></li>
+                <li><a href="{{ url_for('rutas_estado.estado') }}">Estados</a></li>
+                <li><a href="{{ url_for('rutas_tipo_producto.tipo_producto') }}">Tipos de Producto</a></li>
+                <li><a href="{{ url_for('rutas_entregable.entregable') }}">Entregables</a></li>
+                <li><a href="{{ url_for('rutas_variable_estrategica.variable_estrategica') }}">Variables Estratégicas</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===============================
+       CONTENIDO PRINCIPAL
+       =============================== -->
+  <main class="flex-1 container mx-auto px-6 py-10">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-extrabold text-primary drop-shadow-lg tracking-widest">
+        {% block encabezado %}{% endblock %}
+      </h1>
+    </div>
+
+    <section class="bg-base-200/50 backdrop-blur-md border border-primary/20 rounded-2xl shadow-lg p-8">
+      {% block contenido %}{% endblock %}
+    </section>
+  </main>
+
+  <!-- ===============================
+       PIE DE PÁGINA
+       =============================== -->
+  <footer class="footer footer-center p-4 bg-base-200 border-t border-primary/30 mt-auto">
+    <aside>
+      <p class="text-sm opacity-80">
+        🚀 Proyecto Flask con Jinja2 - © 2025
+      </p>
+    </aside>
+  </footer>
+
+</body>
+</html>

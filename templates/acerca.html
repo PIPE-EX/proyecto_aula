@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}
+Acerca del proyecto
+{% endblock %}
+
+{% block encabezado %}
+Información del proyecto
+{% endblock %}
+
+{% block contenido %}
+<div class="space-y-4 text-lg leading-relaxed">
+  <p class="text-base-content/90">
+    Este proyecto fue creado utilizando <span class="font-bold text-primary">Flask</span> y 
+    <span class="font-bold text-secondary">Jinja2</span>.
+  </p>
+
+  <p class="text-base-content/80">
+    El objetivo es desarrollar un frontend simple que consuma la API de productos 
+    de la base de datos <span class="italic text-accent">bdfacturas</span>.
+  </p>
+
+  <div class="divider divider-primary"></div>
+
+  <p class="text-base-content/90">
+    En esta sección se puede documentar la finalidad del sistema, su arquitectura 
+    y las tecnologías utilizadas. Todo el proyecto está diseñado bajo una estética 
+    <span class="text-accent font-semibold">futurista y modular</span>, con 
+    componentes escalables y una interfaz adaptable.
+  </p>
+</div>
+{% endblock %}
+

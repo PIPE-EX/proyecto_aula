@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="gestion-entregables">
+
+    <h1>Gestión de Entregables</h1>
+
+    <!-- Formulario de creación / actualización -->
+    <form method="post" 
+          action="{{ url_for('rutas_entregable.crear_entregable') if modo == 'crear' else url_for('rutas_entregable.actualizar_entregable') }}">
+        
+        <input type="text" name="id" placeholder="ID"
+               value="{{ entregable.id if entregable else '' }}" required readonly>
+
+        <input type="text" name="codigo" placeholder="Código del entregable"
+               value="{{ entregable.codigo if entregable else '' }}" required>
+
+        <input type="text" name="titulo" placeholder="Título"
+               value="{{ entregable.titulo if entregable else '' }}" required>
+
+        <input type="text" name="descripcion" placeholder="Descripción"
+               value="{{ entregable.descripcion if entregable else '' }}" required>
+
+        <div class="fechas">
+            <input type="date" name="fecha_inicio" placeholder="Fecha de inicio"
+                   value="{{ entregable.fecha_inicio if entregable else '' }}" required>
+
+            <input type="date" name="fecha_fin_prevista" placeholder="Fecha fin prevista"
+                   value="{{ entregable.fecha_fin_prevista if entregable else '' }}" required>
+
+            <input type="date" name="fecha_modificacion" placeholder="Fecha de modificación"
+                   value="{{ entregable.fecha_modificacion if entregable else '' }}">
+
+            <input type="date" name="fecha_finalizacion" placeholder="Fecha de finalización"
+                   value="{{ entregable.fecha_finalizacion if entregable else '' }}">
+        </div>
+
+        <button type="submit">
+            {{ "Crear" if modo == "crear" else "Actualizar" }}
+        </button>
+    </form>
+
+    <!-- Formulario de búsqueda -->
+    <form class="buscar" method="post" action="{{ url_for('rutas_entregable.buscar_entregable') }}">
+        <input type="text" name="codigo_buscar" placeholder="Buscar por ID" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if mensaje %}
+        <p class="mensaje-error">{{ mensaje }}</p>
+    {% endif %}
+
+    <!-- Tabla con todos los registros -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Fecha inicio</th>
+                <th>Fecha fin prevista</th>
+                <th>Fecha modificación</th>
+                <th>Fecha finalización</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in entregables %}
+                <tr>
+                    <td>{{ e.id }}</td>
+                    <td>{{ e.codigo }}</td>
+                    <td>{{ e.titulo }}</td>
+                    <td>{{ e.descripcion }}</td>
+                    <td>{{ e.fecha_inicio }}</td>
+                    <td>{{ e.fecha_fin_prevista }}</td>
+                    <td>{{ e.fecha_modificacion }}</td>
+                    <td>{{ e.fecha_finalizacion }}</td>
+                    <td>
+                        <form method="post" 
+                              action="{{ url_for('rutas_entregable.eliminar_entregable', codigo=e.id) }}">
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ==============================
+     ESTILOS ÚNICOS PARA ESTA PÁGINA
+================================== -->
+<style>
+.gestion-entregables {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(0, 30, 60, 0.8), rgba(5, 5, 15, 1));
+    padding-bottom: 50px;
+}
+
+.gestion-entregables h1 {
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+    margin: 30px 0 20px;
+}
+
+.gestion-entregables form {
+    background: rgba(30, 30, 40, 0.85);
+    width: 80%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gestion-entregables .fechas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 80%;
+}
+
+.gestion-entregables input[type="text"],
+.gestion-entregables input[type="date"] {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #00eaff;
+    background-color: #1a1a1f;
+    color: white;
+    transition: 0.3s;
+}
+
+.gestion-entregables input:focus {
+    border-color: #00ffe0;
+    box-shadow: 0 0 10px #00ffe0;
+    outline: none;
+}
+
+.gestion-entregables button {
+    background: linear-gradient(90deg, #00eaff, #0066ff);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.gestion-entregables button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00eaff;
+}
+
+.gestion-entregables .buscar {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gestion-entregables table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(25, 25, 35, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.gestion-entregables th, 
+.gestion-entregables td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.gestion-entregables th {
+    background-color: rgba(0, 255, 255, 0.15);
+    color: #00eaff;
+    text-shadow: 0 0 6px #00eaff;
+}
+
+.gestion-entregables tr:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+}
+
+.gestion-entregables .mensaje-error {
+    color: #ff5c5c;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+}
+</style>
+{% endblock %}

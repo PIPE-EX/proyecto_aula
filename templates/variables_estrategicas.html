@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="gestion-variables-estrategicas">
+
+    <h1>Gestión de Variables Estratégicas</h1>
+
+    <!-- Formulario de creación / actualización -->
+    <form method="post" 
+          action="{{ url_for('rutas_variable_estrategica.crear_variable_estrategica') if modo == 'crear' else url_for('rutas_variable_estrategica.actualizar_variable_estrategica') }}">
+        
+        <input type="text" name="id" placeholder="ID"
+               value="{{ variable_estrategica.id if variable_estrategica else '' }}" required readonly>
+
+        <input type="text" name="titulo" placeholder="Título"
+               value="{{ variable_estrategica.titulo if variable_estrategica else '' }}" required>
+
+        <input type="text" name="descripcion" placeholder="Descripción"
+               value="{{ variable_estrategica.descripcion if variable_estrategica else '' }}" required>
+
+        <button type="submit">
+            {{ "Crear" if modo == "crear" else "Actualizar" }}
+        </button>
+    </form>
+
+    <!-- Formulario de búsqueda -->
+    <form class="buscar" method="post" action="{{ url_for('rutas_variable_estrategica.buscar_variable_estrategica') }}">
+        <input type="text" name="codigo_buscar" placeholder="Buscar por código" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if mensaje %}
+        <p class="mensaje-error">{{ mensaje }}</p>
+    {% endif %}
+
+    <!-- Tabla de variables -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in variables_estrategicas %}
+                <tr>
+                    <td>{{ v.id }}</td>
+                    <td>{{ v.titulo }}</td>
+                    <td>{{ v.descripcion }}</td>
+                    <td>
+                        <form method="post" 
+                              action="{{ url_for('rutas_variable_estrategica.eliminar_variable_estrategica', codigo=v.id) }}">
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ==============================
+     ESTILOS FUTURISTAS SOLO PARA ESTA PÁGINA
+================================== -->
+<style>
+.gestion-variables-estrategicas {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(0, 20, 40, 0.85), rgba(5, 5, 15, 1));
+    padding-bottom: 50px;
+    min-height: 100vh;
+}
+
+/* Título principal */
+.gestion-variables-estrategicas h1 {
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+    margin: 30px 0 20px;
+}
+
+/* Formularios */
+.gestion-variables-estrategicas form {
+    background: rgba(30, 30, 40, 0.85);
+    width: 70%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Inputs */
+.gestion-variables-estrategicas input[type="text"] {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #00eaff;
+    background-color: #1a1a1f;
+    color: white;
+    transition: 0.3s;
+}
+
+.gestion-variables-estrategicas input:focus {
+    border-color: #00ffe0;
+    box-shadow: 0 0 10px #00ffe0;
+    outline: none;
+}
+
+/* Botones */
+.gestion-variables-estrategicas button {
+    background: linear-gradient(90deg, #00eaff, #0066ff);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.gestion-variables-estrategicas button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00eaff;
+}
+
+/* Búsqueda */
+.gestion-variables-estrategicas .buscar {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Tabla */
+.gestion-variables-estrategicas table {
+    width: 85%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(25, 25, 35, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.gestion-variables-estrategicas th,
+.gestion-variables-estrategicas td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.gestion-variables-estrategicas th {
+    background-color: rgba(0, 255, 255, 0.15);
+    color: #00eaff;
+    text-shadow: 0 0 6px #00eaff;
+}
+
+.gestion-variables-estrategicas tr:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+}
+
+/* Mensaje de error */
+.gestion-variables-estrategicas .mensaje-error {
+    color: #ff5c5c;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+}
+</style>
+{% endblock %}
